@@ -1,0 +1,371 @@
+/* CAT Corporation theme for SnappyMail
+ * Dark, rounded, flat. Accent = CAT red.
+ * Install: copy this folder to /snappymail/themes/CAT inside the container,
+ * then pick "CAT" under Admin -> Branding/Themes (or user Settings -> Themes).
+ */
+:root {
+	color-scheme: dark;
+
+	--cat-accent: #e11d48;
+	--cat-accent-soft: rgba(225, 29, 72, .16);
+	--cat-bg: #0f0f12;
+	--cat-surface: #17171c;
+	--cat-surface-2: #1f1f26;
+	--cat-border: rgba(255, 255, 255, .08);
+	--cat-text: #ececf1;
+	--cat-muted: #9a9aa6;
+	--cat-radius: 12px;
+	--border-radius: 12px;
+
+	/* MAIN */
+	--main-color: var(--cat-text);
+	--main-bg-color: var(--cat-bg);
+	--main-bg-image: radial-gradient(1200px 600px at 10% -10%, rgba(225,29,72,.18), transparent 60%),
+	                 radial-gradient(900px 500px at 110% 110%, rgba(99,102,241,.12), transparent 60%);
+	--main-bg-size: cover;
+	--link-color: #fb7185;
+	--border-color: var(--cat-border);
+	--hr-color: var(--cat-border);
+	--panel-bg-clr: var(--cat-surface);
+	--spinner-color: var(--cat-accent);
+
+	/* LOADING */
+	--loading-color: var(--cat-text);
+	--loading-text-shadow: none;
+
+	/* LOGIN */
+	--login-color: var(--cat-text);
+	--login-bg-color: rgba(23, 23, 28, .72);
+	--login-box-shadow: 0 20px 60px rgba(0,0,0,.55);
+	--login-border: 1px solid var(--cat-border);
+	--login-border-radius: 20px;
+
+	/* MENU */
+	--dropdown-menu-color: var(--cat-text);
+	--dropdown-menu-bg-color: var(--cat-surface-2);
+	--dropdown-menu-hover-bg-color: var(--cat-accent-soft);
+	--dropdown-menu-hover-color: #fff;
+	--dropdown-menu-disable-color: var(--cat-muted);
+
+	/* FOLDERS */
+	--folders-color: var(--cat-muted);
+	--folders-disabled-color: #5c5c66;
+	--folders-selected-color: #fff;
+	--folders-selected-bg-color: var(--cat-accent-soft);
+	--folders-focused-color: #fff;
+	--folders-focused-bg-color: rgba(255,255,255,.06);
+	--folders-hover-color: #fff;
+	--folders-hover-bg-color: rgba(255,255,255,.05);
+	--folders-drop-color: #fff;
+	--folders-drop-bg-color: var(--cat-accent-soft);
+
+	/* SETTINGS */
+	--settings-menu-color: var(--cat-muted);
+	--settings-menu-selected-color: #fff;
+	--settings-menu-selected-bg-color: var(--cat-accent-soft);
+	--settings-menu-hover-color: #fff;
+	--settings-menu-hover-bg-color: rgba(255,255,255,.05);
+
+	/* MESSAGES */
+	--message-list-toolbar-bg-color: transparent;
+	--message-header-bg-clr: var(--cat-surface-2);
+
+	/* DIALOGS */
+	--dialog-clr: var(--cat-text);
+	--dialog-bg-clr: var(--cat-surface);
+	--dialog-border-clr: var(--cat-border);
+
+	/* FORMS */
+	--btn-clr: var(--cat-text);
+	--btn-bg-clr: var(--cat-surface-2);
+	--btn-border-clr: var(--cat-border);
+	--input-clr: var(--cat-text);
+	--input-bg-clr: #121216;
+	--input-border-clr: rgba(255,255,255,.12);
+
+	/* TABLES / TABS */
+	--tr-hover-bg-clr: rgba(255,255,255,.04);
+	--tr-odd-bg-clr: transparent;
+	--tab-active-bg-clr: var(--cat-surface-2);
+	--tab-hover-border-clr: var(--cat-border);
+}
+
+/* ---------- Typography ---------- */
+html, body, #rl-app, input, textarea, select, .btn {
+	font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+	             "Inter", "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Login ---------- */
+.LoginView form {
+	backdrop-filter: blur(18px) saturate(140%);
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+	padding: 44px 40px 24px;
+}
+.LoginView .descWrapper {
+	font-weight: 600;
+	letter-spacing: -.02em;
+}
+.LoginView input:not([type="checkbox"]) {
+	height: 46px;
+	padding-left: 38px !important;
+	background-color: rgba(0,0,0,.28) !important;
+	border: 1px solid rgba(255,255,255,.14) !important;
+}
+.LoginView .controls > .fontastic:first-child {
+	left: 13px;
+	line-height: 46px;
+	opacity: .6;
+}
+.LoginView .showPassphrase { line-height: 46px; right: 12px; }
+.LoginView .buttonLogin {
+	background: var(--cat-accent);
+	border-color: var(--cat-accent);
+	color: #fff;
+	font-weight: 600;
+	letter-spacing: .04em;
+	height: 46px;
+	line-height: 44px;
+	border-radius: 12px;
+}
+.LoginView .buttonLogin:hover {
+	background: #f43f5e;
+	border-color: #f43f5e;
+}
+
+/* ---------- Controls: buttons ---------- */
+:root {
+	--btn-border-radius: 10px;
+	--btn-success-bg-clr: var(--cat-accent);
+	--btn-success-clr: #fff;
+	--btn-danger-bg-clr: #b91c1c;
+	--btn-danger-clr: #fff;
+	--btn-warning-bg-clr: #d97706;
+	--btn-warning-clr: #fff;
+	--input-border-radius: 10px;
+	--input-focus-border-clr: var(--cat-accent);
+}
+
+.btn {
+	padding: 0 14px;
+	line-height: 34px;
+	font-weight: 500;
+	letter-spacing: .01em;
+	border: 1px solid rgba(255,255,255,.10);
+	background-color: var(--cat-surface-2);
+	background-image: none !important;
+	box-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+	text-shadow: none !important;
+	transition: background-color .15s, border-color .15s, transform .08s, box-shadow .15s;
+}
+.btn:hover {
+	opacity: 1;
+	background-color: #2a2a33;
+	border-color: rgba(255,255,255,.18);
+}
+.btn:active, .btn.active {
+	opacity: 1;
+	transform: scale(.97);
+	box-shadow: none !important;
+}
+.btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px var(--cat-accent-soft) !important;
+	border-color: var(--cat-accent);
+}
+.btn.disabled, .btn[disabled] {
+	opacity: .45;
+	transform: none;
+}
+
+/* Primary actions (Send, Save, Login...) */
+.btn.btn-success, .btn.btn-primary {
+	background: linear-gradient(180deg, #f43f5e, var(--cat-accent)) !important;
+	border-color: transparent !important;
+	color: #fff !important;
+	box-shadow: 0 4px 14px rgba(225,29,72,.35) !important;
+}
+.btn.btn-success:hover, .btn.btn-primary:hover {
+	filter: brightness(1.08);
+}
+.btn.btn-danger {
+	background-color: #b91c1c;
+	border-color: transparent;
+	color: #fff;
+}
+.btn.btn-warning {
+	background-color: #d97706;
+	border-color: transparent;
+	color: #fff;
+}
+
+/* Icon / toolbar buttons stay flat until hovered */
+.btn.btn-transparent {
+	background-color: transparent;
+	border-color: transparent;
+	box-shadow: none !important;
+}
+.btn.btn-transparent:hover {
+	background-color: rgba(255,255,255,.07);
+}
+
+/* Grouped buttons: one shared rounded outline */
+.btn-group > .btn { border-radius: 0; }
+.btn-group > .btn:first-child { border-radius: 10px 0 0 10px; }
+.btn-group > .btn:last-child, .btn-group > .btn.dropdown-toggle { border-radius: 0 10px 10px 0; }
+.btn-group > .btn.single, .btn-group > .btn:only-child { border-radius: 10px; }
+
+/* ---------- Controls: text fields ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+textarea, select, .select {
+	padding: 7px 12px;
+	background-color: var(--input-bg-clr);
+	border: 1px solid var(--input-border-clr);
+	box-shadow: none;
+	color: var(--input-clr);
+	transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+input:not([type="checkbox"]):not([type="radio"]):hover,
+textarea:hover, select:hover {
+	border-color: rgba(255,255,255,.22);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus, select:focus, .select:focus {
+	outline: none !important;
+	background-color: #15151a;
+	border-color: var(--cat-accent) !important;
+	box-shadow: 0 0 0 3px var(--cat-accent-soft) !important;
+}
+input::placeholder, textarea::placeholder {
+	color: #6b6b76;
+	opacity: 1;
+}
+input[disabled], textarea[disabled], select[disabled],
+input[readonly], textarea[readonly] {
+	opacity: .55;
+	cursor: not-allowed;
+}
+input:user-invalid {
+	border-color: #f87171 !important;
+	box-shadow: 0 0 0 3px rgba(248,113,113,.15) !important;
+}
+
+/* Dropdown arrow: thin chevron */
+select, .select {
+	padding-right: 2.2em;
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 12px;
+	appearance: none;
+}
+
+/* Search box in the toolbar: pill shape */
+.search-input-wrp input {
+	border-radius: 999px !important;
+	padding-left: 16px;
+}
+
+/* ---------- Controls: checkboxes & radios ---------- */
+input[type="checkbox"], input[type="radio"] {
+	accent-color: var(--cat-accent);
+}
+/* SnappyMail's animated checkbox (animations need !important to recolor) */
+.e-checkbox.material-design > div > div {
+	border-color: #6b6b76 !important;
+	border-radius: 4px;
+}
+.e-checkbox.material-design input:checked + div {
+	border-color: var(--cat-accent) !important;
+	border-radius: 0;
+}
+.e-checkbox:focus-within {
+	outline: none;
+}
+.e-checkbox:focus-within > div > div {
+	box-shadow: 0 0 0 3px var(--cat-accent-soft);
+}
+
+/* ---------- Toolbars ---------- */
+.thm-message-list-top-toolbar,
+.thm-message-list-bottom-toolbar {
+	background-image: none !important;
+	border-color: var(--cat-border) !important;
+}
+
+/* ---------- Panels: rounded "cards" ---------- */
+.messageList,
+.messageView {
+	background-color: var(--cat-surface);
+	border: 1px solid var(--cat-border);
+	border-radius: var(--cat-radius);
+	box-shadow: 0 8px 30px rgba(0,0,0,.35);
+	overflow: hidden;
+}
+
+/* ---------- Folder list ---------- */
+.b-folders a {
+	border-radius: 8px;
+	margin: 1px 6px;
+	transition: background-color .12s, color .12s;
+}
+
+/* ---------- Message list ---------- */
+.messageListItem {
+	border-bottom: 1px solid var(--cat-border);
+	border-left-width: 3px;
+	line-height: 2.1;
+	transition: background-color .12s;
+}
+.messageListItem:hover { background-color: rgba(255,255,255,.035); }
+.messageListItem.focused {
+	background-color: rgba(255,255,255,.05);
+	border-left-color: rgba(255,255,255,.25);
+	border-right-color: transparent !important;
+}
+.messageListItem.unseen {
+	background-color: transparent;
+	border-left-color: var(--cat-accent);
+	border-right-color: transparent !important;
+}
+.messageListItem.unseen .senderParent,
+.messageListItem.unseen .subjectParent { color: #fff; }
+.messageListItem.checked {
+	border-left-color: #818cf8;
+	border-right-color: transparent !important;
+}
+.messageListItem.selected {
+	background-color: var(--cat-accent-soft);
+	border-bottom-color: var(--cat-border);
+	border-left-color: var(--cat-accent);
+	border-right-color: transparent !important;
+}
+
+/* ---------- Menus & dialogs ---------- */
+.dropdown-menu {
+	border: 1px solid var(--cat-border) !important;
+	border-radius: 12px;
+	box-shadow: 0 16px 40px rgba(0,0,0,.5) !important;
+	padding: 6px;
+	overflow: hidden;
+}
+.dropdown-menu *+.dividerbar { margin-top: 4px !important; padding-top: 4px !important; }
+dialog, .modal {
+	border-radius: 16px !important;
+	box-shadow: 0 30px 80px rgba(0,0,0,.6) !important;
+}
+
+/* ---------- Scrollbars ---------- */
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+	background: rgba(255,255,255,.16);
+	border-radius: 10px;
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,.28); }
+
+.select, select {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239a9aa6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

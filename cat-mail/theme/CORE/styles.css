@@ -1,0 +1,464 @@
+/* =========================================================
+   C.O.R.E. theme for SnappyMail (CAT Corporation webmail)
+   Forged-steel industrial: charcoal & slate, oxide/ember red,
+   brass instrumentation. Oswald / Zilla Slab / IBM Plex Mono.
+   Fonts are bundled (SIL Open Font License, see fonts/OFL-*.txt).
+   ========================================================= */
+
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url("fonts/IBMPlexMono-400.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url("fonts/IBMPlexMono-500.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/IBMPlexMono-600.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:400;font-display:swap;src:url("fonts/Oswald-400.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url("fonts/Oswald-400.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/Oswald-400.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url("fonts/Oswald-400.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zilla Slab';font-style:italic;font-weight:400;font-display:swap;src:url("fonts/ZillaSlab-400i.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ZillaSlab-400.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ZillaSlab-500.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/ZillaSlab-600.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;src:url("fonts/ZillaSlab-700.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+:root {
+	color-scheme: dark;
+
+	/* C.O.R.E. tokens */
+	--charcoal:  #16161a;
+	--slate:     #201f22;
+	--slate-2:   #2a2930;
+	--hairline:  #3c3a3f;
+	--oxide:     #7c3626;
+	--oxide-dim: #5c2a1f;
+	--ember:     #c1502f;
+	--ember-hi:  #e06a3e;
+	--brass:     #a9812f;
+	--brass-hi:  #cfa646;
+	--paper:     #ece6d8;
+	--paper-dim: #b9b3a5;
+	--steel:     #8b8b8d;
+	--ok:        #769862;
+
+	--f-display: 'Oswald', 'Arial Narrow', sans-serif;
+	--f-body:    'Zilla Slab', Georgia, serif;
+	--f-mono:    'IBM Plex Mono', 'Courier New', monospace;
+	--fontMono:  var(--f-mono);
+
+	/* MAIN */
+	--main-color: var(--paper);
+	--main-bg-color: var(--charcoal);
+	--main-bg-image:
+		radial-gradient(circle at 20% 20%, rgba(255,255,255,.025), transparent 40%),
+		radial-gradient(circle at 80% 60%, rgba(255,255,255,.02), transparent 45%),
+		repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px);
+	--main-bg-size: auto;
+	--link-color: var(--ember-hi);
+	--border-color: var(--hairline);
+	--border-radius: 3px;
+	--hr-color: var(--hairline);
+	--panel-bg-clr: var(--slate);
+	--spinner-color: var(--ember-hi);
+
+	/* LOADING */
+	--loading-color: var(--paper);
+	--loading-text-shadow: none;
+
+	/* LOGIN */
+	--login-color: var(--paper);
+	--login-bg-color: var(--slate-2);
+	--login-box-shadow: 0 24px 60px rgba(0,0,0,.5);
+	--login-border: 1px solid var(--hairline);
+	--login-border-radius: 4px;
+
+	/* MENU */
+	--dropdown-menu-color: var(--paper-dim);
+	--dropdown-menu-bg-color: var(--slate-2);
+	--dropdown-menu-hover-bg-color: var(--oxide-dim);
+	--dropdown-menu-hover-color: var(--paper);
+	--dropdown-menu-disable-color: #5f5d63;
+
+	/* FOLDERS */
+	--folders-color: var(--paper-dim);
+	--folders-disabled-color: #5f5d63;
+	--folders-selected-color: var(--paper);
+	--folders-selected-bg-color: rgba(124,54,38,.45);
+	--folders-focused-color: var(--paper);
+	--folders-focused-bg-color: var(--slate-2);
+	--folders-hover-color: var(--paper);
+	--folders-hover-bg-color: rgba(255,255,255,.04);
+	--folders-drop-color: var(--paper);
+	--folders-drop-bg-color: var(--oxide-dim);
+
+	/* SETTINGS */
+	--settings-menu-color: var(--paper-dim);
+	--settings-menu-selected-color: var(--paper);
+	--settings-menu-selected-bg-color: rgba(124,54,38,.45);
+	--settings-menu-hover-color: var(--paper);
+	--settings-menu-hover-bg-color: rgba(255,255,255,.04);
+
+	/* MESSAGES */
+	--message-list-toolbar-bg-color: transparent;
+	--message-header-bg-clr: var(--slate-2);
+
+	/* DIALOGS */
+	--dialog-clr: var(--paper);
+	--dialog-bg-clr: var(--slate);
+	--dialog-border-clr: var(--hairline);
+
+	/* FORMS */
+	--btn-clr: var(--paper);
+	--btn-bg-clr: transparent;
+	--btn-border-clr: var(--hairline);
+	--btn-border-radius: 2px;
+	--btn-success-bg-clr: var(--oxide);
+	--btn-success-clr: var(--paper);
+	--btn-danger-bg-clr: var(--oxide-dim);
+	--btn-danger-clr: var(--paper);
+	--btn-warning-bg-clr: var(--brass);
+	--btn-warning-clr: var(--charcoal);
+	--input-clr: var(--paper);
+	--input-bg-clr: var(--charcoal);
+	--input-border-clr: var(--hairline);
+	--input-border-radius: 2px;
+	--input-focus-border-clr: var(--brass-hi);
+
+	/* TABLES / TABS */
+	--tr-hover-bg-clr: rgba(255,255,255,.03);
+	--tr-odd-bg-clr: transparent;
+	--tab-active-bg-clr: var(--slate-2);
+	--tab-hover-border-clr: var(--hairline);
+}
+
+/* ---------------- Typography ---------------- */
+html, body, #rl-app, textarea, select {
+	font-family: var(--f-body);
+	-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, legend, .legend, .modal-header h3, .b-settings-content .legend {
+	font-family: var(--f-display);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: var(--paper);
+}
+label, .control-label {
+	font-family: var(--f-mono);
+	font-size: .78em;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--steel);
+}
+code, pre, kbd, .fontMono { font-family: var(--f-mono); }
+a { color: var(--link-color); }
+::selection { background: rgba(207,166,70,.35); color: var(--paper); }
+
+/* ---------------- Focus: brass, like the site ---------------- */
+a:focus-visible, button:focus-visible, .btn:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+	outline: 2px solid var(--brass-hi) !important;
+	outline-offset: 2px;
+}
+
+/* ---------------- Login: a dispatch-board panel ---------------- */
+.LoginView .descWrapper {
+	font-family: var(--f-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .18em;
+	font-size: 200%;
+}
+.LoginView form {
+	padding: 58px 40px 24px;
+}
+.LoginView form::before {
+	content: "Dispatch \2014  Secure sign-in";
+	position: absolute;
+	top: 20px; left: 40px; right: 40px;
+	padding-bottom: 12px;
+	border-bottom: 1px dashed var(--hairline);
+	font-family: var(--f-mono);
+	font-size: 11px;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	color: var(--brass-hi);
+}
+.LoginView form::after { border-top-color: var(--ember-hi); }
+.LoginView input:not([type="checkbox"]) {
+	height: 48px;
+	padding-left: 40px !important;
+	font-family: var(--f-body);
+	background-color: var(--charcoal) !important;
+	border: 1px solid var(--hairline) !important;
+	border-radius: 2px;
+}
+.LoginView input:not([type="checkbox"]):focus,
+.LoginView input:not([type="checkbox"]):hover {
+	border-color: var(--brass-hi) !important;
+}
+.LoginView .controls > .fontastic:first-child { left: 14px; line-height: 48px; color: var(--steel); }
+.LoginView .showPassphrase { line-height: 48px; right: 12px; }
+.LoginView .btn { border-radius: 2px; }
+.LoginView .buttonLogin {
+	height: 48px;
+	line-height: 46px;
+	background: var(--oxide) !important;
+	border: 1px solid var(--ember) !important;
+	font-size: 15px;
+	letter-spacing: .12em;
+}
+.LoginView .buttonLogin:hover { background: var(--ember) !important; }
+
+/* ---------------- Buttons ---------------- */
+.btn {
+	font-family: var(--f-display);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	font-size: 13px;
+	padding: 0 16px;
+	line-height: 34px;
+	border-radius: 2px;
+	border: 1px solid var(--hairline);
+	background-color: transparent;
+	background-image: none !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	color: var(--paper);
+	transition: background-color .15s, border-color .15s, color .15s, transform .1s;
+}
+.btn:hover {
+	opacity: 1;
+	border-color: var(--brass-hi);
+	color: var(--brass-hi);
+	background-color: transparent;
+	transform: translateY(-1px);
+}
+.btn:active, .btn.active {
+	opacity: 1;
+	transform: translateY(0);
+	background-color: rgba(255,255,255,.03);
+}
+.btn.disabled, .btn[disabled] { opacity: .4; transform: none; }
+
+/* Primary: oxide plate with ember edge */
+.btn.btn-success, .btn.btn-primary, .LoginView .buttonLogin {
+	background-color: var(--oxide) !important;
+	border-color: var(--ember) !important;
+	color: var(--paper) !important;
+}
+.btn.btn-success:hover, .btn.btn-primary:hover {
+	background-color: var(--ember) !important;
+	color: var(--paper) !important;
+}
+.btn.btn-danger {
+	background-color: var(--oxide-dim);
+	border-color: var(--oxide);
+	color: var(--paper);
+}
+.btn.btn-danger:hover { background-color: var(--oxide); color: var(--paper); border-color: var(--ember); }
+.btn.btn-warning {
+	background-color: var(--brass);
+	border-color: var(--brass-hi);
+	color: var(--charcoal);
+}
+
+/* Toolbar icon buttons: no plate until hovered */
+.btn.btn-transparent { border-color: transparent; }
+.btn.btn-transparent:hover { border-color: var(--hairline); color: var(--paper); transform: none; }
+
+.btn-group > .btn { border-radius: 0; }
+.btn-group > .btn:first-child { border-radius: 2px 0 0 2px; }
+.btn-group > .btn:last-child, .btn-group > .btn.dropdown-toggle { border-radius: 0 2px 2px 0; }
+.btn-group > .btn.single, .btn-group > .btn:only-child { border-radius: 2px; }
+
+/* ---------------- Text fields ---------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+textarea, select, .select {
+	font-family: var(--f-body);
+	padding: 8px 12px;
+	background-color: var(--charcoal);
+	border: 1px solid var(--hairline);
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--paper);
+	transition: border-color .15s, background-color .15s;
+}
+input:not([type="checkbox"]):not([type="radio"]):hover,
+textarea:hover, select:hover { border-color: #57545b; }
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus, select:focus, .select:focus {
+	outline: none !important;
+	border-color: var(--brass-hi) !important;
+	box-shadow: inset 0 0 0 1px rgba(207,166,70,.25) !important;
+}
+input::placeholder, textarea::placeholder { color: #6c6a70; opacity: 1; font-style: italic; }
+input[disabled], textarea[disabled], select[disabled],
+input[readonly], textarea[readonly] { opacity: .55; cursor: not-allowed; }
+input:user-invalid { border-color: var(--ember) !important; }
+
+select, .select {
+	padding-right: 2.2em;
+	appearance: none;
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 12px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cfa646' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") !important;
+}
+
+/* Search: instrument-style readout */
+.search-input-wrp input {
+	font-family: var(--f-mono) !important;
+	font-size: 13px;
+	letter-spacing: .02em;
+}
+
+/* ---------------- Checkboxes ---------------- */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass-hi); }
+.e-checkbox.material-design > div > div { border-color: var(--steel) !important; border-radius: 1px; }
+.e-checkbox.material-design input:checked + div { border-color: var(--brass-hi) !important; border-radius: 0; }
+.e-checkbox:focus-within { outline: none; }
+.e-checkbox:focus-within > div > div { box-shadow: 0 0 0 2px rgba(207,166,70,.35); }
+
+/* ---------------- Panels ---------------- */
+.messageList, .messageView {
+	background-color: var(--slate);
+	border: 1px solid var(--hairline);
+	border-radius: 3px;
+	box-shadow: none;
+}
+#V-MailMessageList.focused .messageList { border-color: var(--brass); box-shadow: none; }
+.thm-message-list-top-toolbar, .thm-message-list-bottom-toolbar {
+	background-image: none !important;
+	border-color: var(--hairline) !important;
+}
+
+/* ---------------- Folders ---------------- */
+.b-folders a {
+	font-family: var(--f-display);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-size: 13px;
+	border-left: 2px solid transparent;
+	border-radius: 0;
+	transition: color .15s, border-color .15s, background-color .15s;
+}
+.b-folders a.selected, .b-folders .selected > a {
+	border-left-color: var(--ember-hi);
+}
+.b-folders [data-unread]::after, .b-folders .count {
+	font-family: var(--f-mono);
+	color: var(--brass-hi);
+}
+
+/* ---------------- Message list ---------------- */
+.messageListItem {
+	border-bottom: 1px solid var(--hairline);
+	border-left-width: 3px;
+	transition: background-color .12s;
+}
+.messageListItem:hover { background-color: rgba(255,255,255,.025); }
+.messageListItem.focused {
+	background-color: var(--slate-2);
+	border-left-color: var(--steel);
+	border-right-color: transparent !important;
+}
+.messageListItem.unseen {
+	background-color: transparent;
+	border-left-color: var(--ember-hi);
+	border-right-color: transparent !important;
+}
+.messageListItem.unseen .senderParent,
+.messageListItem.unseen .subjectParent { color: var(--paper); font-weight: 600; }
+.messageListItem.checked {
+	border-left-color: var(--brass-hi);
+	border-right-color: transparent !important;
+}
+.messageListItem.selected {
+	background-color: rgba(124,54,38,.35);
+	border-bottom-color: var(--hairline);
+	border-left-color: var(--ember-hi);
+	border-right-color: transparent !important;
+}
+.messageListItem .dateParent, .messageListItem .sizeParent {
+	font-family: var(--f-mono);
+	font-size: 12px;
+	color: var(--steel);
+}
+
+/* ---------------- Menus & dialogs ---------------- */
+.dropdown-menu {
+	border: 1px solid var(--hairline) !important;
+	border-radius: 3px;
+	box-shadow: 0 16px 40px rgba(0,0,0,.55) !important;
+	padding: 4px 0;
+}
+.dropdown-menu *+.dividerbar {
+	margin-top: 4px !important;
+	padding-top: 4px !important;
+	border-top: 1px dashed var(--hairline);
+}
+dialog, .modal {
+	border: 1px solid var(--hairline) !important;
+	border-radius: 4px !important;
+	box-shadow: 0 30px 80px rgba(0,0,0,.6) !important;
+}
+
+/* ---------------- Scrollbars ---------------- */
+* { scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--hairline); border: 2px solid var(--charcoal); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--steel); }
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}
+
+/* ---------------- Editor toolbar (compose & signature) ---------------- */
+.squire-toolbar {
+	border-bottom: 1px solid var(--hairline);
+	padding: 6px;
+	background-color: var(--slate);
+}
+.squire-toolbar .btn-group { margin: 2px 4px 2px 0; }
+.squire-toolbar .btn,
+.squire-toolbar button {
+	font-family: snappymail, var(--f-body);
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 14px;
+	line-height: 28px;
+	height: 30px;
+	padding: 0 9px;
+	min-width: 30px;
+}
+.squire-toolbar .btn:hover { transform: none; }
+.squire-toolbar .btn.active {
+	border-color: var(--brass-hi);
+	color: var(--brass-hi);
+	background-color: rgba(207,166,70,.08);
+}
+/* dropdowns: mode, font, size */
+.squire-toolbar select,
+.squire-toolbar select.btn {
+	font-family: var(--f-mono) !important;
+	font-size: 12px;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: 0;
+	width: auto;
+	min-width: 7.5em;
+	max-width: 12em;
+	height: 30px;
+	line-height: 28px;
+	padding: 0 24px 0 8px !important;
+	background-position: right 7px center;
+	background-size: 10px;
+	text-align: left;
+}
+.squire-toolbar select[data-action="fontSize"] { min-width: 5.5em; }
+.squire-toolbar select option { font-family: var(--f-mono); }
+/* dropdowns that are also .btn keep their chevron */
+select.btn {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cfa646' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat;
+	appearance: none;
+}
