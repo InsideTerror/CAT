@@ -88,19 +88,32 @@ async function loadAllApplications() {
         return emptyState('No applications found', 'There are currently no job applications.');
     }
 
+    // Newest first; the newer columns (reference, department, summary, ...) only show if the table has them.
+    applications.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
     applicationsContainer.innerHTML = applications.map(app => {
         const resume = safeUrl(app.resume_url);
+        const portfolio = safeUrl(app.portfolio_url);
         const applied = app.created_at ? new Date(app.created_at).toLocaleDateString() : 'Unknown';
+        const role = [app.current_title, app.current_employer].filter(Boolean).join(' · ');
+        const opt = (label, value) => value ? `<li><span>${label}</span><span>${esc(value)}</span></li>` : '';
+        const summary = app.summary ? String(app.summary) : '';
         return `
             <article class="card">
-                <span class="tag">Applicant</span>
+                <span class="tag">${esc(app.department || 'Applicant')}</span>
                 <h3>${esc(app.name)}</h3>
+                ${app.reference ? `<div class="id-display" style="font-size:.8rem;margin-top:-4px;">${esc(app.reference)}</div>` : ''}
                 <ul class="spec-list">
                     <li><span>Email</span><span><a href="mailto:${esc(app.email)}">${esc(app.email)}</a></span></li>
+                    ${opt('Phone', app.phone)}
                     <li><span>Experience</span><span>${app.experience != null ? esc(app.experience) + ' yrs' : 'Not provided'}</span></li>
+                    ${opt('Role', role)}
+                    ${opt('Type', [app.employment_type, app.work_mode].filter(Boolean).join(' · '))}
+                    ${opt('Residence', app.residence)}
                     <li><span>Applied</span><span>${esc(applied)}</span></li>
                     ${resume ? `<li><span>Resume</span><span><a href="${esc(resume)}" target="_blank" rel="noopener noreferrer">Open &nearr;</a></span></li>` : ''}
+                    ${portfolio ? `<li><span>Portfolio</span><span><a href="${esc(portfolio)}" target="_blank" rel="noopener noreferrer">Open &nearr;</a></span></li>` : ''}
                 </ul>
+                ${summary ? `<details style="margin-top:14px;"><summary class="card-link" style="cursor:pointer;margin:0;">Summary</summary><p style="white-space:pre-wrap;margin-top:10px;font-size:.92rem;">${esc(summary)}</p></details>` : ''}
             </article>`;
     }).join('');
 }

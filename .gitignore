@@ -5,3 +5,5 @@
 .env*
 !.env.example
 .aider*
+node_modules/
+.vercel/
