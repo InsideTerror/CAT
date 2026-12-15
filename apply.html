@@ -30,75 +30,215 @@
   </div>
 </nav>
 
-<header class="page-head">
+<header class="page-head intake-head">
   <img class="hero-mark" src="images/cat-mark.png" alt="" aria-hidden="true">
   <div class="wrap">
-    <div class="eyebrow">Application ID: <span id="appID" class="id-display">Generating&hellip;</span></div>
+    <div class="eyebrow">Careers Intake</div>
     <h1>Employment Application</h1>
-    <p class="lede">Tell us who you are and where you want to work. Fields marked <span class="req">*</span> are required.</p>
+    <p class="lede">Five short sections, about ten minutes. Your progress is saved on this device as you go, so you can close the page and come back.</p>
   </div>
 </header>
 
-<section class="section">
-  <div class="wrap">
-    <div class="form-card">
-      <div class="form-success" id="form-success" role="status">Application submitted successfully. Thank you for your interest.</div>
-      <div class="form-error" id="form-error" role="alert"></div>
+<section class="section intake-section">
+  <div class="wrap intake">
 
-      <form id="applicationForm" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="fullName">Full Name <span class="req">*</span></label>
-            <input type="text" id="fullName" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="nationality">Nationality</label>
-            <select id="nationality">
-              <option value="United States">United States</option>
-              <option value="United Kingdom">United Kingdom</option>
-              <option value="Germany">Germany</option>
-              <option value="Japan">Japan</option>
-              <option value="Other">Other (C.O.R.E. Global)</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="residence">Current Residence (City, Country)</label>
-            <input type="text" id="residence" placeholder="e.g. New York, USA">
-          </div>
-          <div class="field">
-            <label for="email">Email Address <span class="req">*</span></label>
-            <input type="email" id="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="department">Target Department</label>
-            <select id="department">
-              <option value="Engineering">Engineering</option>
-              <option value="Legal">Legal Department</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Accounting">Accounting</option>
-              <option value="Security">Security</option>
-              <option value="CORE-Logistics">C.O.R.E. Logistics</option>
-              <option value="Global-Service">CAT Global Service</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="experience">Years of Experience <span class="req">*</span></label>
-            <input type="number" id="experience" min="0" max="50" required>
-          </div>
-          <div class="field">
-            <label for="resume">Resume URL (optional)</label>
-            <input type="url" id="resume" placeholder="https://example.com/resume.pdf">
-          </div>
-          <div class="field full">
-            <label for="summary">Professional Summary</label>
-            <textarea id="summary" rows="4"></textarea>
-          </div>
+    <!-- ===== Dossier rail ===== -->
+    <aside class="intake-rail" aria-label="Application progress">
+      <div class="dossier">
+        <div class="dossier-label">Application ID</div>
+        <div class="dossier-id id-display" id="appID">CAT-0000-A</div>
+        <div class="dossier-meter" aria-hidden="true"><span id="meter"></span></div>
+        <div class="dossier-meta"><span id="meter-text">Section 1 of 5</span><span id="draft-state"></span></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li><button type="button" data-goto="0"><b>01</b><span>Identity</span></button></li>
+        <li><button type="button" data-goto="1"><b>02</b><span>Position</span></button></li>
+        <li><button type="button" data-goto="2"><b>03</b><span>Experience</span></button></li>
+        <li><button type="button" data-goto="3"><b>04</b><span>Statement</span></button></li>
+        <li><button type="button" data-goto="4"><b>05</b><span>Review &amp; Submit</span></button></li>
+      </ol>
+      <p class="rail-note">Submissions are reviewed by CAT Internal Affairs. All positions require a C.O.R.E. background clearance.</p>
+    </aside>
+
+    <!-- ===== Form ===== -->
+    <div class="intake-main">
+      <form id="applicationForm" class="intake-form" novalidate>
+        <!-- honeypot: hidden from people, bots fill it -->
+        <div class="hp" aria-hidden="true">
+          <label for="botcheck">Leave this empty</label>
+          <input type="text" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
         </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-block" id="submitBtn">Submit Application</button>
-          <p class="form-note">Submissions are reviewed by CAT Internal Affairs.</p>
+
+        <!-- 01 IDENTITY -->
+        <fieldset class="panel" data-step="0">
+          <legend class="panel-head"><span class="panel-no">01</span> Identity</legend>
+          <p class="panel-intro">Who you are and how we reach you. We reply by email.</p>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="name">Full name <span class="req">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="opt">optional</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" placeholder="+36 30 123 4567">
+            </div>
+            <div class="field">
+              <label for="nationality">Nationality <span class="opt">optional</span></label>
+              <input type="text" id="nationality" name="nationality" list="countries" maxlength="60" autocomplete="country-name">
+            </div>
+            <div class="field">
+              <label for="residence">Current residence <span class="opt">optional</span></label>
+              <input type="text" id="residence" name="residence" maxlength="100" placeholder="City, Country">
+            </div>
+          </div>
+          <datalist id="countries">
+            <option value="Hungary"><option value="Austria"><option value="Germany"><option value="Slovakia">
+            <option value="Czechia"><option value="Poland"><option value="Romania"><option value="Serbia">
+            <option value="Croatia"><option value="Slovenia"><option value="Italy"><option value="France">
+            <option value="Netherlands"><option value="United Kingdom"><option value="United States">
+            <option value="Canada"><option value="Japan">
+          </datalist>
+        </fieldset>
+
+        <!-- 02 POSITION -->
+        <fieldset class="panel" data-step="1">
+          <legend class="panel-head"><span class="panel-no">02</span> Position</legend>
+          <p class="panel-intro">Pick the department you want to join. You can only pick one per application.</p>
+
+          <div class="field">
+            <span class="label" id="dept-label">Department <span class="req">*</span></span>
+            <div class="tiles" role="radiogroup" aria-labelledby="dept-label" id="dept-tiles">
+              <label class="tile"><input type="radio" name="department" value="Engineering" required><span class="tile-body"><span class="tile-tag">Tech &amp; Design</span><b>Engineering</b><small>Modular chassis, B- and T-Series platforms, C.O.R.E. integration.</small></span></label>
+              <label class="tile"><input type="radio" name="department" value="Legal"><span class="tile-body"><span class="tile-tag">Compliance</span><b>Legal Department</b><small>Transport regulation and intellectual property.</small></span></label>
+              <label class="tile"><input type="radio" name="department" value="Marketing"><span class="tile-body"><span class="tile-tag">Growth</span><b>Marketing</b><small>The global voice and prestige identity of CAT Corp.</small></span></label>
+              <label class="tile"><input type="radio" name="department" value="Accounting"><span class="tile-body"><span class="tile-tag">Finance</span><b>Accounting</b><small>Fiscal management, tax strategy, subsidiary funding.</small></span></label>
+              <label class="tile"><input type="radio" name="department" value="Security"><span class="tile-body"><span class="tile-tag">Protection</span><b>Security</b><small>Physical and digital safety of assets, people and data.</small></span></label>
+              <label class="tile"><input type="radio" name="department" value="CORE-Logistics"><span class="tile-body"><span class="tile-tag tile-tag--sub">Subsidiary</span><b>C.O.R.E. Logistics</b><small>Fleet telematics and predictive maintenance software.</small></span></label>
+              <label class="tile"><input type="radio" name="department" value="Global-Service"><span class="tile-body"><span class="tile-tag tile-tag--sub">Subsidiary</span><b>CAT Global Service</b><small>Technical support, field repair, client relations.</small></span></label>
+            </div>
+            <div class="field-error" id="err-department"></div>
+          </div>
+
+          <div class="form-grid mt-md">
+            <div class="field">
+              <span class="label" id="emp-label">Employment type</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="emp-label">
+                <label><input type="radio" name="employment" value="Full-time" checked><span>Full-time</span></label>
+                <label><input type="radio" name="employment" value="Part-time"><span>Part-time</span></label>
+                <label><input type="radio" name="employment" value="Contract"><span>Contract</span></label>
+                <label><input type="radio" name="employment" value="Internship"><span>Intern</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" id="mode-label">Work arrangement</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+                <label><input type="radio" name="workMode" value="On-site" checked><span>On-site</span></label>
+                <label><input type="radio" name="workMode" value="Hybrid"><span>Hybrid</span></label>
+                <label><input type="radio" name="workMode" value="Remote"><span>Remote</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="start">Earliest start date <span class="opt">optional</span></label>
+              <input type="date" id="start" name="start">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 03 EXPERIENCE -->
+        <fieldset class="panel" data-step="2">
+          <legend class="panel-head"><span class="panel-no">03</span> Experience</legend>
+          <p class="panel-intro">The short version. Links are optional but help a lot.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="experience">Years of experience <span class="req">*</span></label>
+              <div class="stepper">
+                <button type="button" data-step-by="-1" aria-label="One year less">&minus;</button>
+                <input type="number" id="experience" name="experience" min="0" max="60" inputmode="numeric" required>
+                <button type="button" data-step-by="1" aria-label="One year more">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="languages">Languages <span class="opt">optional</span></label>
+              <input type="text" id="languages" name="languages" maxlength="160" placeholder="e.g. Hungarian, English, German">
+            </div>
+            <div class="field">
+              <label for="title">Current or last job title <span class="opt">optional</span></label>
+              <input type="text" id="title" name="title" maxlength="120" autocomplete="organization-title">
+            </div>
+            <div class="field">
+              <label for="employer">Current or last employer <span class="opt">optional</span></label>
+              <input type="text" id="employer" name="employer" maxlength="120" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="resume">Resume link <span class="opt">optional</span></label>
+              <input type="url" id="resume" name="resume" maxlength="500" placeholder="https://drive.google.com/…">
+            </div>
+            <div class="field">
+              <label for="portfolio">Portfolio / LinkedIn <span class="opt">optional</span></label>
+              <input type="url" id="portfolio" name="portfolio" maxlength="500" placeholder="https://…">
+            </div>
+          </div>
+          <p class="hint">Share the resume as a link (Google Drive, OneDrive, Dropbox) set to “anyone with the link can view”.</p>
+        </fieldset>
+
+        <!-- 04 STATEMENT -->
+        <fieldset class="panel" data-step="3">
+          <legend class="panel-head"><span class="panel-no">04</span> Statement</legend>
+          <p class="panel-intro">In your own words. Plain and specific beats long and polished.</p>
+          <div class="field">
+            <label for="summary">Professional summary <span class="req">*</span></label>
+            <textarea id="summary" name="summary" rows="7" maxlength="4000" required placeholder="What you do, what you're good at, and one thing you're proud of."></textarea>
+            <div class="counter"><span data-count-for="summary">0</span> / 4000</div>
+          </div>
+          <div class="field mt-md">
+            <label for="motivation">Why CAT? <span class="opt">optional</span></label>
+            <textarea id="motivation" name="motivation" rows="4" maxlength="2000"></textarea>
+            <div class="counter"><span data-count-for="motivation">0</span> / 2000</div>
+          </div>
+        </fieldset>
+
+        <!-- 05 REVIEW -->
+        <fieldset class="panel" data-step="4">
+          <legend class="panel-head"><span class="panel-no">05</span> Review &amp; Submit</legend>
+          <p class="panel-intro">Check everything once. Use <em>Edit</em> to jump back to a section.</p>
+          <div class="review" id="review"></div>
+          <label class="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>I confirm the information above is accurate. I agree that CAT Corporation may store this application and contact me about it, and I understand that any offer is subject to a C.O.R.E. background clearance.</span>
+          </label>
+          <div class="field-error" id="err-consent"></div>
+        </fieldset>
+
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="intake-nav">
+          <button type="button" class="btn btn-ghost" id="backBtn">&larr; Back</button>
+          <button type="button" class="btn" id="nextBtn">Continue &rarr;</button>
+          <button type="submit" class="btn hidden" id="submitBtn">Submit Application</button>
         </div>
       </form>
+
+      <!-- ===== Success ===== -->
+      <div class="intake-done hidden" id="done" tabindex="-1">
+        <div class="stamp">Logged</div>
+        <div class="eyebrow">Application received</div>
+        <h2>Thank you, <span id="done-name">applicant</span>.</h2>
+        <p>Your application <strong class="id-display" id="done-ref"></strong> is on file with CAT Internal Affairs. A confirmation has been sent to <strong id="done-email"></strong>. If it isn't in your inbox within a few minutes, check the spam folder.</p>
+        <ol class="timeline">
+          <li class="now"><b>01</b><span><strong>Received</strong>Today. Nothing more to do.</span></li>
+          <li><b>02</b><span><strong>Screening</strong>The department reviews your application.</span></li>
+          <li><b>03</b><span><strong>Interview</strong>If there's a fit, we write to arrange a conversation.</span></li>
+          <li><b>04</b><span><strong>Clearance</strong>Offers are subject to a C.O.R.E. background clearance.</span></li>
+        </ol>
+        <div class="btn-row">
+          <a href="careers.html" class="btn btn-ghost">Back to Careers</a>
+          <a href="index.html" class="btn btn-ghost">Home</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -119,6 +259,7 @@
           <li><a href="about.html">About &amp; Leadership</a></li>
           <li><a href="companies.html">Companies</a></li>
           <li><a href="careers.html">Careers</a></li>
+          <li><a href="brand.html">Brand Kit</a></li>
         </ul>
       </div>
       <div>
@@ -137,66 +278,6 @@
 </footer>
 
 <script src="main.js"></script>
-<script type="module">
-import { supabase } from './supabase-config.js';
-
-const form = document.getElementById('applicationForm');
-const submitBtn = document.getElementById('submitBtn');
-const successBox = document.getElementById('form-success');
-const errorBox = document.getElementById('form-error');
-
-// Random application ID, e.g. CAT-4821-K
-document.getElementById('appID').textContent =
-    'CAT-' + Math.floor(1000 + Math.random() * 9000) + '-' + String.fromCharCode(65 + Math.floor(Math.random() * 26));
-
-// Pre-select department from ?dept=
-const dept = new URLSearchParams(window.location.search).get('dept');
-const deptSelect = document.getElementById('department');
-if (dept && [...deptSelect.options].some(o => o.value === dept)) {
-    deptSelect.value = dept;
-}
-
-function showError(msg) {
-    errorBox.textContent = msg;
-    errorBox.classList.add('show');
-}
-
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorBox.classList.remove('show');
-
-    if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-    }
-
-    const experience = parseInt(document.getElementById('experience').value, 10);
-    const resumeUrl = document.getElementById('resume').value.trim();
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting\u2026';
-
-    try {
-        const { error } = await supabase
-            .from('applications')
-            .insert([{
-                name: document.getElementById('fullName').value.trim(),
-                email: document.getElementById('email').value.trim(),
-                experience: Number.isNaN(experience) ? null : experience,
-                resume_url: resumeUrl || null
-            }]);
-
-        if (error) throw error;
-
-        form.classList.add('hidden');
-        successBox.classList.add('show');
-    } catch (err) {
-        console.error('Error submitting application:', err);
-        showError('Error submitting application. Please try again.');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Application';
-    }
-});
-</script>
+<script src="apply.js"></script>
 </body>
 </html>

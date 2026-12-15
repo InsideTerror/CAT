@@ -1,0 +1,9 @@
+{
+  "name": "cat",
+  "private": true,
+  "description": "CAT Corporation website with the application-form mail function",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
